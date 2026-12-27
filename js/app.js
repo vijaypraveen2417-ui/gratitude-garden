@@ -18,6 +18,9 @@ let today = readToday();
 const homeMonth = () => (today < FIRST ? PRACTICE : today > LAST ? 11 : parts(today).m);
 let month = homeMonth(), view = 'jar', spots = [], wind = 0, sprouting = null;
 
+const ios = /iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+const installed = navigator.standalone || matchMedia('(display-mode: standalone)').matches;
+
 /* Small helpers */
 let toastTimer;
 function toast(message, action, run) {
@@ -281,7 +284,10 @@ for (let i = 0; i < 48; i++) {
 function renderSettings() {
   const { reminder, climate } = store.settings;
   $('time').value = reminder; $('climate').value = climate;
-  $('addReminder').href = `reminders/${reminder.replace(':', '')}.ics`;
+  // A Home Screen app opens links in a cut-down browser that hangs on calendar files.
+  // x-safari- hands the address to the real Safari, where the page below finishes the job.
+  const page = new URL(`reminder.html?t=${reminder.replace(':', '')}`, location.href).href;
+  $('addReminder').href = ios && installed ? `x-safari-${page}` : page;
   const n = store.unsaved(), last = store.data.lastBackup;
   $('backupNote').textContent = (last ? `Last backup ${new Date(last).toLocaleDateString('en-GB', { day: 'numeric', month: 'long' })}. ` : '')
     + (n ? `${plural(n, 'flower')} not backed up.` : last ? 'Everything is backed up.' : 'Nothing to back up yet.');
@@ -341,8 +347,6 @@ let width = innerWidth;
 window.addEventListener('resize', () => { if (innerWidth !== width && view === 'year') { width = innerWidth; render(); } });
 
 /* Start */
-const ios = /iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
-const installed = navigator.standalone || matchMedia('(display-mode: standalone)').matches;
 const installFlowers = Object.fromEntries(Object.entries(sampleYear()).slice(60, 84));
 $('sampleBar').hidden = !sample;
 if (ios && !installed && !sample) {

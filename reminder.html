@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Daily reminder, Gratitude Garden</title>
+<link rel="icon" href="icons/icon-192.png">
+<link rel="stylesheet" href="css/style.css">
+<style>:root { --h: 165 } main > * + * { margin-top: 14px } main h2 { margin-top: 32px } li { margin: 0 0 8px 4px }</style>
+</head>
+<body>
+<main>
+  <h1>Daily reminder</h1>
+  <p id="when"></p>
+  <a class="button" id="add">Add to Calendar</a>
+  <p class="small">Tap Add when Calendar shows the event. Then go back to Garden on your Home Screen.</p>
+  <h2>If nothing appears</h2>
+  <p>The Reminders app does the same job:</p>
+  <ol>
+    <li>Open Reminders and make a new reminder called “Plant today's flower”.</li>
+    <li>Turn on Date and Time, and choose your time.</li>
+    <li>Set Repeat to Daily.</li>
+  </ol>
+</main>
+<script>
+  const asked = new URLSearchParams(location.search).get('t');
+  const t = /^([01]\d|2[0-3])(00|30)$/.test(asked) ? asked : '2100';
+  const at = new Date(2027, 0, 1, t.slice(0, 2), t.slice(2)).toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' });
+  document.getElementById('when').textContent = `Every day of 2027 at ${at}.`;
+  document.getElementById('add').href = `reminders/${t}.ics`;
+</script>
+</body>
+</html>

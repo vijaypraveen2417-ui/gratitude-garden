@@ -101,6 +101,7 @@ label:has(+ .hidden-input:focus-visible) { outline: 3px solid var(--ink); outlin
 #settingsView section > * + * { margin-top: 10px; }
 .row { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
 select { min-height: 46px; padding: 8px 12px; border-radius: 12px; border: 1.5px solid var(--line); background: var(--card); font-variant-numeric: tabular-nums; }
+summary { padding: 10px 0; cursor: pointer; text-decoration: underline; text-underline-offset: 3px; }
 dt { font-weight: 700; }
 dd { margin: 0 0 8px; color: var(--soft); }
 

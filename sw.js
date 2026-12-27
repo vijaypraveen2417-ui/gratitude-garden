@@ -1,8 +1,8 @@
 // Change VERSION whenever any file below changes, or phones keep the old copy.
 const PREFIX = 'gratitude-garden-';
-const VERSION = '1';
+const VERSION = '2';
 const CACHE = PREFIX + VERSION;
-const FILES = ['./', 'index.html', 'manifest.webmanifest', 'css/style.css',
+const FILES = ['./', 'index.html', 'reminder.html', 'manifest.webmanifest', 'css/style.css',
   'js/app.js', 'js/dates.js', 'js/finale.js', 'js/flower.js', 'js/jar.js', 'js/meadow.js', 'js/sample.js', 'js/store.js',
   'fonts/averia-serif-400.woff2', 'fonts/averia-serif-700.woff2', 'fonts/averia-sans-400.woff2', 'fonts/averia-sans-700.woff2',
   'icons/apple-touch-icon.png', 'icons/icon-192.png', 'icons/icon-512.png'];
